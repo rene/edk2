@@ -137,6 +137,10 @@ XenDetect (
       mXen = TRUE;
       return TRUE;
     }
+    if (!AsciiStrCmp ((CHAR8 *) Signature, "ZenZenZenZen")) {
+      mXen = TRUE;
+      return TRUE;
+    }
   }
 
   mXenLeaf = 0;
