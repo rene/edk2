@@ -22,6 +22,7 @@
 #include <Protocol/HiiConfigAccess.h>
 #include <Guid/MdeModuleHii.h>
 #include <Guid/OvmfPlatformConfig.h>
+#include <Library/QemuFwCfgLib.h>
 
 #include "Platform.h"
 #include "PlatformConfig.h"
@@ -658,12 +659,34 @@ ExecutePlatformConfig (
   PLATFORM_CONFIG PlatformConfig;
   UINT64          OptionalElements;
   RETURN_STATUS   PcdStatus;
+  BOOLEAN         ResFound;
+  UINTN           FwCfgSize;
+  FIRMWARE_CONFIG_ITEM resFwCfgItem;
 
-  Status = PlatformConfigLoad (&PlatformConfig, &OptionalElements);
-  if (EFI_ERROR (Status)) {
-    DEBUG (((Status == EFI_NOT_FOUND) ? DEBUG_VERBOSE : DEBUG_ERROR,
-      "%a: failed to load platform config: %r\n", __FUNCTION__, Status));
-    return Status;
+  // Check if we have a resolution in fw_cfg
+  ResFound = FALSE;
+  if (QemuFwCfgIsAvailable ()) {
+    Status = QemuFwCfgFindFile ("opt/eve.resolution", &resFwCfgItem, &FwCfgSize);
+    if (!EFI_ERROR (Status)) {
+      if (FwCfgSize != sizeof (PLATFORM_CONFIG)) {
+        DEBUG ((DEBUG_ERROR, "EVE Resolution: FwCfg size mismatch (expected %lu, got %lu)\n",
+                (UINT64)sizeof (PLATFORM_CONFIG), (UINT64)FwCfgSize));
+      } else {
+        QemuFwCfgSelectItem (resFwCfgItem);
+        QemuFwCfgReadBytes(sizeof(PLATFORM_CONFIG), &PlatformConfig);
+        OptionalElements |= PLATFORM_CONFIG_F_GRAPHICS_RESOLUTION;
+        ResFound = TRUE;
+      }
+    }
+  }
+
+  if (!ResFound) {
+    Status = PlatformConfigLoad (&PlatformConfig, &OptionalElements);
+    if (EFI_ERROR (Status)) {
+      DEBUG (((Status == EFI_NOT_FOUND) ? DEBUG_VERBOSE : DEBUG_ERROR,
+        "%a: failed to load platform config: %r\n", __FUNCTION__, Status));
+      return Status;
+    }
   }
 
   if (OptionalElements & PLATFORM_CONFIG_F_GRAPHICS_RESOLUTION) {
