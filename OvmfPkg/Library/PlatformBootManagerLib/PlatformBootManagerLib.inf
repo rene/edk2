@@ -51,6 +51,7 @@
   QemuFwCfgS3Lib
   QemuLoadImageLib
   QemuBootOrderLib
+  EveBootOrderLib
   ReportStatusCodeLib
   UefiLib
   PlatformBmPrintScLib

@@ -69,6 +69,11 @@
   #
   QemuBootOrderLib|Include/Library/QemuBootOrderLib.h
 
+  ##  @libraryclass  Rewrite the BootOrder NvVar based on EVE-OS
+  #                  "opt/eve.bootorder" fw_cfg file.
+  #
+  EveBootOrderLib|Include/Library/EveBootOrderLib.h
+
   ##  @libraryclass  Load a kernel image and command line passed to QEMU via
   #                  the command line
   #

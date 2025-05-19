@@ -1534,6 +1534,7 @@ PlatformBootManagerAfterConsole (
 
   RemoveStaleFvFileOptions ();
   SetBootOrderFromQemu ();
+  SetBootOrderFromEve ();
 
   PlatformBmPrintScRegisterHandler ();
 }
