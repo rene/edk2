@@ -929,6 +929,8 @@
       NULL|OvmfPkg/Library/SmbiosVersionLib/DetectSmbiosVersionLib.inf
   }
   OvmfPkg/SmbiosPlatformDxe/SmbiosPlatformDxe.inf
+  # SMBIOS Injector
+  OvmfPkg/SmbiosInjectorDxe/SmbiosInjectorDxe.inf
 
   #
   # ACPI Support

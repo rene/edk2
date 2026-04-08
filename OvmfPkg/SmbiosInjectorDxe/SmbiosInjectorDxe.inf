@@ -1,0 +1,40 @@
+## SmbiosInjectorDxe.inf
+##
+## EDK2 Module INF file for the SMBIOS injector DXE driver.
+## Place this file alongside SmbiosInjectorDxe.c in:
+##   MyPlatformPkg/Drivers/SmbiosInjectorDxe/
+##
+## Then add to your platform .DSC and .FDF (see instructions).
+
+[Defines]
+  INF_VERSION                    = 0x0001001B
+  BASE_NAME                      = SmbiosInjectorDxe
+  FILE_GUID                      = 9C5C9B86-C1C2-4708-87AB-0CC1B0361716
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = SmbiosInjectorDxeEntry
+
+[Sources]
+  SmbiosInjectorDxe.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+
+[LibraryClasses]
+  UefiDriverEntryPoint            ## provides efi_main-equivalent glue
+  UefiBootServicesTableLib        ## provides gBS, gST
+  UefiLib                         ## Print(), CompareGuid(), etc.
+  DebugLib                        ## DEBUG() macro
+  BaseMemoryLib                   ## ZeroMem(), CopyMem()
+  MemoryAllocationLib             ## AllocateZeroPool(), FreePool()
+  BaseLib                         ## AsciiStrLen(), AsciiSPrint()
+  PrintLib                        ## AsciiSPrint() formatting
+
+[Protocols]
+  gEfiSmbiosProtocolGuid          ## CONSUMES  (from MdeModulePkg)
+
+[Depex]
+  ## Wait until SmbiosDxe has installed EFI_SMBIOS_PROTOCOL.
+  ## SmbiosDxe is in MdeModulePkg — it installs this protocol.
+  gEfiSmbiosProtocolGuid
